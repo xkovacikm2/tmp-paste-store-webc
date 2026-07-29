@@ -1,0 +1,60 @@
+replicaCount: 1
+
+image:
+  repository: hocikto19/tmp-paste-store-webc
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 80
+
+ingress:
+  enabled: true
+  className: traefik
+  annotations: {}
+  hosts:
+    - host: paste-store.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    enabled: false
+    issuerRef: {}
+    # issuerRef:
+    #   name: letsencrypt-prod
+    #   kind: ClusterIssuer
+
+backendUrl: ""
+# If backendUrl is empty, defaults to http://tmp-paste-store:8080
+
+webEndpoint:
+  enabled: false
+  name: ""
+  description: ""
+  url: ""
+  icon: ""
+
+resources:
+  limits:
+    cpu: 100m
+    memory: 128Mi
+  requests:
+    cpu: 50m
+    memory: 64Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 80
+
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 101
+  readOnlyRootFilesystem: true
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL

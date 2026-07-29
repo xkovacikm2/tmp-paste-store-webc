@@ -1,0 +1,28 @@
+{{- if .Values.ingress.enabled }}
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: {{ include "tmp-paste-store-webc.fullname" . }}
+  labels:
+    {{- include "tmp-paste-store-webc.labels" . | nindent 4 }}
+spec:
+  entryPoints:
+    {{- if .Values.ingress.tls.enabled }}
+    - {{ .Values.ingress.webSecureEntryPoint | default "websecure" }}
+    {{- else }}
+    - {{ .Values.ingress.webEntryPoint | default "web" }}
+    {{- end }}
+  routes:
+    - kind: Rule
+      match: Host(`{{ .Values.ingress.hosts | first | pluck "host" | first }}`)
+      services:
+        - kind: Service
+          name: {{ include "tmp-paste-store-webc.fullname" . }}
+          port: {{ .Values.service.port }}
+  {{- if .Values.ingress.tls.enabled }}
+  tls:
+    certResolver: letsencrypt
+    options:
+      name: default
+  {{- end }}
+{{- end }}

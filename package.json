@@ -1,0 +1,24 @@
+{
+  "name": "tmp-paste-store-webc",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Redis-like key-value viewer frontend for tmp-paste-store",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "lit": "^3.3.3",
+    "monaco-editor": "^0.50.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "jsdom": "^24.1.1",
+    "typescript": "^5.5.3",
+    "vite": "^5.3.4",
+    "vitest": "^1.6.0"
+  }
+}

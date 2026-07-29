@@ -1,0 +1,4 @@
+- Keep source files in src as TS/CSS only; avoid emitted JS in src.
+- Lit components use decorators from lit/decorators.js and static styles.
+- Component communication pattern is custom events bubbling to app-shell.
+- API access goes through src/api-client.ts wrappers (not direct fetch in view components unless already established in component).

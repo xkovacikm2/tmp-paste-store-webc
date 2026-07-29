@@ -1,0 +1,7 @@
+- Language: TypeScript (strict mode).
+- UI framework: Lit 3 custom elements.
+- Build/dev: Vite 5.
+- Type checking: tsc with noEmit.
+- Tests: Vitest (jsdom configured).
+- Runtime packaging: nginx container; Helm chart for Kubernetes.
+- Key deps: lit, monaco-editor.

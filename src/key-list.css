@@ -1,0 +1,59 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.new-key-button {
+  padding: 12px;
+  background: #2196f3;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.new-key-button:hover {
+  background: #1976d2;
+}
+
+.keys-list {
+  flex: 1;
+  overflow-y: auto;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.key-item {
+  padding: 12px;
+  border-bottom: 1px solid #e0e0e0;
+  cursor: pointer;
+  transition: background 0.2s;
+  user-select: none;
+}
+
+.key-item:hover {
+  background: #eeeeee;
+}
+
+.key-item.selected {
+  background: #2196f3;
+  color: white;
+}
+
+.key-item.selected:hover {
+  background: #1976d2;
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #999;
+  padding: 20px;
+  text-align: center;
+}

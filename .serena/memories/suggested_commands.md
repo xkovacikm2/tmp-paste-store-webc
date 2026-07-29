@@ -1,0 +1,7 @@
+- Install deps: npm ci
+- Dev server: npm run dev
+- Build: npm run build
+- Preview build: npm run preview
+- Type-check only: npx tsc --noEmit
+- Tests: npm run test
+- Watch tests: npm run test:watch

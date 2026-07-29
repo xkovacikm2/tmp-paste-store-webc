@@ -1,0 +1,4 @@
+- Run type-check: npx tsc --noEmit
+- Run production build: npm run build
+- If behavior change is UI-facing, verify by loading dev server and exercising the changed interaction path.
+- Ensure no generated JS artifacts are left in src before finalizing.

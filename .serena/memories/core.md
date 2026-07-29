@@ -1,0 +1,5 @@
+- Frontend SPA for key-value paste store using Lit web components.
+- Source code is under src; production output is under dist.
+- UI architecture: app-shell orchestrates key-list, key-editor, key-modal.
+- API path convention is /api (proxied in dev and nginx in container). 
+- For stack details read `mem:tech_stack`; for runnable commands read `mem:suggested_commands`; for completion checks read `mem:task_completion`; for coding patterns read `mem:conventions`.

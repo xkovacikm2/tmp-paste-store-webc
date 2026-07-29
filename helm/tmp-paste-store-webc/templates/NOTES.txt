@@ -1,0 +1,18 @@
+Thank you for installing {{ .Chart.Name }}.
+
+{{ if .Values.ingress.enabled }}
+Your application is available at:
+  https://{{ .Values.ingress.hosts | first | pluck "host" | first }}
+
+{{ else }}
+To access the application, forward the port:
+  kubectl port-forward svc/{{ include "tmp-paste-store-webc.fullname" . }} 8080:{{ .Values.service.port }} -n {{ .Release.Namespace }}
+
+Then open http://localhost:8080 in your browser.
+{{ end }}
+
+The frontend will connect to the backend at:
+  {{ include "tmp-paste-store-webc.backendUrl" . }}
+
+To update deployment, run:
+  helm upgrade {{ .Release.Name }} ./helm/tmp-paste-store-webc/
