@@ -2,27 +2,57 @@
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: {{ include "tmp-paste-store-webc.fullname" . }}
+  name: {{ include "tmp-paste-store-webc.fullname" . }}-secure
+  namespace: {{ .Release.Namespace }}
   labels:
     {{- include "tmp-paste-store-webc.labels" . | nindent 4 }}
 spec:
   entryPoints:
-    {{- if .Values.ingress.tls.enabled }}
-    - {{ .Values.ingress.webSecureEntryPoint | default "websecure" }}
-    {{- else }}
-    - {{ .Values.ingress.webEntryPoint | default "web" }}
-    {{- end }}
+    - websecure
   routes:
     - kind: Rule
       match: Host(`{{ .Values.ingress.hosts | first | pluck "host" | first }}`)
       services:
-        - kind: Service
-          name: {{ include "tmp-paste-store-webc.fullname" . }}
+        - name: {{ include "tmp-paste-store-webc.fullname" . }}
           port: {{ .Values.service.port }}
   {{- if .Values.ingress.tls.enabled }}
   tls:
-    certResolver: letsencrypt
-    options:
-      name: default
+    {{- if .Values.ingress.tls.secretName }}
+    secretName: {{ .Values.ingress.tls.secretName }}
+    {{- else }}
+    certResolver: {{ .Values.ingress.tls.certResolver | default "letsencrypt" }}
+    {{- end }}
   {{- end }}
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: {{ include "tmp-paste-store-webc.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "tmp-paste-store-webc.labels" . | nindent 4 }}
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`{{ .Values.ingress.hosts | first | pluck "host" | first }}`)
+      middlewares:
+        - name: redirect-https
+          namespace: {{ .Release.Namespace }}
+      services:
+        - name: {{ include "tmp-paste-store-webc.fullname" . }}
+          port: {{ .Values.service.port }}
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "tmp-paste-store-webc.labels" . | nindent 4 }}
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
 {{- end }}

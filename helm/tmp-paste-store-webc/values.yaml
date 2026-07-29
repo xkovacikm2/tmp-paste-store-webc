@@ -21,7 +21,8 @@ ingress:
           pathType: Prefix
   tls:
     enabled: false
-    issuerRef: {}
+    secretName: ""
+    certResolver: letsencrypt
     # issuerRef:
     #   name: letsencrypt-prod
     #   kind: ClusterIssuer
@@ -49,12 +50,3 @@ autoscaling:
   minReplicas: 1
   maxReplicas: 3
   targetCPUUtilizationPercentage: 80
-
-securityContext:
-  runAsNonRoot: true
-  runAsUser: 101
-  readOnlyRootFilesystem: true
-  allowPrivilegeEscalation: false
-  capabilities:
-    drop:
-      - ALL
